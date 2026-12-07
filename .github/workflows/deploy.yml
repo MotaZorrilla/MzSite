@@ -27,8 +27,8 @@ jobs:
       - name: Sync public assets to web root (without overwriting .htaccess or index.php)
         run: |
           rm -f bootstrap/cache/*.php
-          cp -r public/assets ./assets
-          cp -r public/optimized ./optimized
+          mkdir -p ./assets
+          cp -r public/assets/. ./assets/
           cp public/robots.txt ./robots.txt
 
       - name: Deploy to cPanel public_html via FTPS
