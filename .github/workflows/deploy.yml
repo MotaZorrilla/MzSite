@@ -19,14 +19,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup PHP 8.2
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: '8.2'
-          tools: composer:v2
-
-      - name: Install production PHP dependencies
-        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
 
       - name: Sync public assets to web root (without overwriting .htaccess or index.php)
         run: |
@@ -35,32 +29,40 @@ jobs:
           cp -r public/assets/. ./assets/
           cp public/robots.txt ./robots.txt
 
-      - name: Deploy to cPanel public_html via FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          port: 21
-          server-dir: /public_html/
-          dangerous-clean-slate: false
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            **/tests/**
-            vendor/**
-            .env
-            .env.*
-            index.php
-            .htaccess
-            neotv/**
-            database/database.sqlite
-            storage/**
-            bootstrap/cache/**
-            .well-known/**
-            cgi-bin/**
-            error_log
-            favicon.ico
-            backup_*.zip
+      - name: Deploy to cPanel public_html via resilient FTPS (lftp)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF'
+          set ftp:ssl-allow true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate false
+          set net:max-retries 8
+          set net:reconnect-interval-base 3
+          set net:timeout 30
+          set xfer:clobber true
+          mirror -R --parallel=2 --no-perms --no-umask --only-newer \
+            --exclude-glob .git* \
+            --exclude-glob .git/** \
+            --exclude-glob .github/** \
+            --exclude-glob node_modules/** \
+            --exclude-glob tests/** \
+            --exclude-glob vendor/** \
+            --exclude-glob .env \
+            --exclude-glob .env.* \
+            --exclude-glob index.php \
+            --exclude-glob .htaccess \
+            --exclude-glob neotv/** \
+            --exclude-glob database/database.sqlite \
+            --exclude-glob storage/** \
+            --exclude-glob bootstrap/cache/** \
+            --exclude-glob .well-known/** \
+            --exclude-glob cgi-bin/** \
+            --exclude-glob error_log \
+            --exclude-glob favicon.ico \
+            --exclude-glob backup_*.zip \
+            . /public_html
+          bye
+          EOF
