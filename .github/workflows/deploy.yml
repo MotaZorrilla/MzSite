@@ -66,3 +66,37 @@ jobs:
             . /public_html
           bye
           EOF
+
+      - name: Harden cPanel .htaccess (preserve MultiPHP handlers)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF' || true
+          set ftp:ssl-allow true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate false
+          set net:max-retries 5
+          set net:timeout 20
+          get /public_html/.htaccess -o /tmp/cpanel_htaccess
+          bye
+          EOF
+          python3 - << 'PY'
+          import os, re
+          sec = open('.github/security-htaccess.txt', 'r', encoding='utf-8').read().strip()
+          cur = open('/tmp/cpanel_htaccess', 'r', encoding='utf-8', errors='ignore').read() if os.path.exists('/tmp/cpanel_htaccess') else ''
+          cur = re.sub(r'# BEGIN MzSite Security.*?# END MzSite Security\s*', '', cur, flags=re.S).lstrip()
+          merged = sec + '\n\n' + cur if cur else sec + '\n'
+          open('/tmp/merged_htaccess', 'w', encoding='utf-8').write(merged)
+          PY
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF'
+          set ftp:ssl-allow true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate false
+          set net:max-retries 5
+          set net:timeout 20
+          set xfer:clobber true
+          put /tmp/merged_htaccess -o /public_html/.htaccess
+          bye
+          EOF

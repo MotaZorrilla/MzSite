@@ -19,7 +19,11 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => ['*'],
+    'allowed_origins' => [
+        'https://motazorrilla.com',
+        'https://www.motazorrilla.com',
+        'https://lab.motazorrilla.com',
+    ],
 
     'allowed_origins_patterns' => [],
 
