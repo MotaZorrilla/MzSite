@@ -11,9 +11,6 @@
     RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-    # Redirect legacy /neotv to Homelab NeoTV landing
-    RewriteRule ^neotv(/.*)?$ https://lab.motazorrilla.com/neotv/ [L,R=301,NC]
-
     # Block direct HTTP access to internal Laravel directories
     RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
 </IfModule>
