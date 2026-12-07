@@ -86,6 +86,22 @@ function engineeringGallery() {
                 description: 'El material histórico de Olimpiadas Canguro estaba disperso en decenas de carpetas y años sin entorno de práctica cronometrada para estudiantes.',
                 decisions: 'Se normalizaron y verificaron 503 documentos PDF en un archivo buscable por nivel y año, acoplado a simulacros cronometrados con retroalimentación inmediata.',
                 reflection: 'Consolidar el archivo redujo a segundos la preparación de sesiones docentes y permitió práctica autónoma desde casa.'
+            },
+            {
+                id: 'neotv',
+                category: 'Streaming IPTV · Android & TV Box',
+                title: 'NeoTV · Televisión Digital HD',
+                summary: 'Plataforma de streaming con +1,000 canales en vivo, ligas deportivas, cine y series VOD con app Android/TV Box propia.',
+                type: 'image',
+                image: img('media-neotv.webp'),
+                liveUrl: 'https://lab.motazorrilla.com/neotv/',
+                client: 'Producto Propio · NeoTV',
+                role: 'Creador, Infraestructura y Branding',
+                year: '2024–2026',
+                stack: 'Android APK (NeoTV 4.0), Listas M3U, Identidad Visual, Web Landing',
+                description: 'Proyecto personal desarrollado para unificar televisión en vivo, deportes y catálogo bajo demanda en Android, Fire TV y TV Box con identidad visual propia y provisión remota de servicios.',
+                decisions: 'Se separó el endpoint de provisión usado por los televisores de la vitrina comercial pública en el Laboratorio, optimizando flyers en WebP y descarga directa del APK.',
+                reflection: 'En uso personal activo y continuo; rescatado e integrado al portafolio para mostrar la arquitectura completa del servicio y su aplicación móvil.'
             }
         ],
         en: [
@@ -168,6 +184,22 @@ function engineeringGallery() {
                 description: 'Historical Kangaroo Olympiad exams were scattered across unindexed folders with no timed practice environment for students.',
                 decisions: 'Normalized and verified 503 PDF documents into a level-and-year searchable archive coupled with timed mock exams and instant feedback.',
                 reflection: 'Unifying the archive cut teacher prep time to seconds and unlocked self-paced practice from home.'
+            },
+            {
+                id: 'neotv',
+                category: 'IPTV Streaming · Android & TV Box',
+                title: 'NeoTV · HD Digital Television',
+                summary: 'Streaming platform with 1,000+ live channels, live sports, movies, and VOD series powered by a custom Android/TV Box APK.',
+                type: 'image',
+                image: img('media-neotv.webp'),
+                liveUrl: 'https://lab.motazorrilla.com/neotv/',
+                client: 'In-House Product · NeoTV',
+                role: 'Creator, Infrastructure & Branding',
+                year: '2024–2026',
+                stack: 'Android APK (NeoTV 4.0), M3U Streams, Brand Identity, Web Landing',
+                description: 'Personal streaming product built to unify live TV, sports, and on-demand cinema across Android, Fire TV, and TV Box devices with custom branding and remote service provisioning.',
+                decisions: 'Decoupled the remote provisioning endpoint used by TV clients from the public showcase landing in the Innovation Lab, optimizing WebP assets and direct APK delivery.',
+                reflection: 'Actively running in daily personal use; now documented and showcased in the portfolio with its full service overview and downloadable APK.'
             }
         ]
     };

@@ -18,7 +18,7 @@
                     <button type="button" id="wtab-apps" class="mz-tab-btn" :class="{ active: tab === 'apps' }" @click="toggleTab('apps')" role="tab" aria-controls="wpanel-apps" :aria-selected="tab === 'apps' ? 'true' : 'false'" :tabindex="tab === 'apps' ? 0 : -1">
                         <i class="bi bi-cpu" aria-hidden="true"></i>
                         <span class="mz-tab-label" data-i18n="work.t2">Casos &amp; Plataformas</span>
-                        <span class="mz-tab-count">5</span>
+                        <span class="mz-tab-count">6</span>
                         <i class="bi mz-tab-chevron d-md-none" :class="tab === 'apps' ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i>
                     </button>
                     <button type="button" id="wtab-media" class="mz-tab-btn" :class="{ active: tab === 'media' }" @click="toggleTab('media')" role="tab" aria-controls="wpanel-media" :aria-selected="tab === 'media' ? 'true' : 'false'" :tabindex="tab === 'media' ? 0 : -1">

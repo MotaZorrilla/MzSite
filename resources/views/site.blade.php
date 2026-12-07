@@ -107,7 +107,7 @@
 
     <!-- Template & Feature JS Files (Define Alpine components before Alpine boots) -->
     <script>window.MZ_ASSET_BASE = @json(asset(''));</script>
-    <script defer src="{{ asset('js/engineering-gallery.min.js') }}?v=2026.54"></script>
+    <script defer src="{{ asset('js/engineering-gallery.min.js') }}?v=2026.55"></script>
     <script defer src="{{ asset('js/main.min.js') }}?v=2026.54"></script>
     <script defer src="{{ asset('js/modern-refresh.min.js') }}?v=2026.54"></script>
     <script defer src="{{ asset('js/mz-i18n.min.js') }}?v=2026.54"></script>
