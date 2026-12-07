@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: true
+
 jobs:
   deploy:
     name: Build & Deploy via FTPS
@@ -46,6 +50,7 @@ jobs:
             **/.git*/**
             **/node_modules/**
             **/tests/**
+            vendor/**
             .env
             .env.*
             index.php
