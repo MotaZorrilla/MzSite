@@ -1,0 +1,61 @@
+name: Deploy MzSite to cPanel (motazorrilla.com)
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Build & Deploy via FTPS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+
+      - name: Install production PHP dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Sync public assets to web root (without overwriting .htaccess or index.php)
+        run: |
+          rm -f bootstrap/cache/*.php
+          cp -r public/assets ./assets
+          cp -r public/optimized ./optimized
+          cp public/robots.txt ./robots.txt
+
+      - name: Deploy to cPanel public_html via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          server-dir: /public_html/
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/tests/**
+            .env
+            .env.*
+            index.php
+            .htaccess
+            neotv/**
+            database/database.sqlite
+            storage/**
+            bootstrap/cache/**
+            .well-known/**
+            cgi-bin/**
+            error_log
+            favicon.ico
+            backup_*.zip

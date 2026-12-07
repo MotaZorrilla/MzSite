@@ -140,6 +140,12 @@ h6 {
 @media (max-width: 1199px) {
   #header {
     left: -300px;
+    visibility: hidden;
+  }
+
+  .mobile-nav-active #header {
+    left: 0;
+    visibility: visible;
   }
 
   #main {
@@ -214,7 +220,6 @@ h6 {
   border: 0;
   font-size: 24px;
   transition: all 0.4s;
-  outline: none !important;
   background-color: #149ddd;
   color: #fff;
   width: 40px;

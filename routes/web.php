@@ -25,11 +25,8 @@ Route::get('/', function () {
     return view('site');
 });
 
-// Ruta para la API del chat de IA
-Route::post('/api/chat', [AIController::class, 'chat']);
-
-// Ruta para refrescar el conocimiento de la IA
-Route::get('/refresh-ai-knowledge', [AIController::class, 'refreshKnowledge']);
+// Ruta para la API del chat de IA (con rate-limit anti-abuso)
+Route::post('/api/chat', [AIController::class, 'chat'])->middleware('throttle:10,1');
 
 // Rutas de juegos estáticos
 Route::get('/dash', function () {
@@ -50,12 +47,10 @@ Route::post('/tetris/score', [TetrisController::class, 'store']);
 Route::get('/plumber', [PlumberController::class, 'index']);
 Route::post('/plumber/score', [PlumberController::class, 'store']);
 
-// Masonic Repository Routes
+// Masonic Repository Routes (subidas solo en /admin/documents)
 Route::get('/masonry', [MasonicWorkController::class, 'index'])->name('masonry.index');
 Route::get('/masonry/works/{work}', [MasonicWorkController::class, 'show'])->name('masonic_works.show')->middleware('auth');
 Route::get('/api/gallery-images', [MasonicWorkController::class, 'fetchMoreGalleryImages'])->name('gallery.fetch');
-
-Route::post('/masonry', [MasonicWorkController::class, 'store'])->name('masonry.store');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -72,6 +67,7 @@ Route::middleware('auth')->group(function () {
     // Admin Routes
     Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [App\Http\Controllers\AdminController::class, 'index'])->name('dashboard');
+        Route::post('/refresh-ai-knowledge', [AIController::class, 'refreshKnowledge'])->name('ai.refresh');
         Route::get('documents', [App\Http\Controllers\AdminController::class, 'documents'])->name('documents');
         Route::get('gallery', [App\Http\Controllers\AdminController::class, 'gallery'])->name('gallery');
         Route::get('users', [App\Http\Controllers\AdminController::class, 'users'])->name('users');

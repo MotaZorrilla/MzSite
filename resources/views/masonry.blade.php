@@ -5,32 +5,39 @@
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <title>Archivo Masónico</title>
+    <title>Archivo Masónico — Héctor Mota Zorrilla</title>
+    <meta name="description" content="Archivo Masónico documental de Héctor Mota Zorrilla: piezas de arquitectura, trazados, planchas, galería y preguntas frecuentes organizadas por grado.">
 
     <!-- Favicons -->
-    <link href="{{ asset('img/profile-img.jpeg') }}" rel="icon">
+    <link href="{{ asset('optimized/img/profile.webp') }}" rel="icon" type="image/webp">
     <link href="{{ asset('img/profile-img.jpeg') }}" rel="apple-touch-icon">
 
-    <!-- Google Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
-        rel="stylesheet">
+    <!-- Typography (Aligned with MzSite) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Vendor CSS Files -->
+    <!-- Vendor CSS Files (Trimmed Unused Swiper) -->
     <link href="{{ asset('vendor/aos/aos.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/boxicons/css/boxicons.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
 
     <!-- Template Main CSS File -->
     <link href="{{ asset('css/style.css') }}" rel="stylesheet">
 
     <style>
-        #header .nav-menu {
-            overflow-y: auto;
-        }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; overflow-x: clip; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        #header .nav-menu { overflow-y: auto; }
+        #hero::before { background: linear-gradient(105deg, rgba(4, 11, 20, 0.90) 0%, rgba(4, 11, 20, 0.78) 60%, rgba(4, 11, 20, 0.65) 100%); }
+        #hero .hero-container { padding: 0 24px; max-width: 780px; width: 100%; }
+        button.mobile-nav-toggle { border: 0; width: 44px; height: 44px; background-color: #0369a1; color: #fff; cursor: pointer; }
+        .mz-masonry-brand { font-size: 22px; font-weight: 700; text-align: center; margin: 0; }
+        .mz-masonry-brand a { color: #fff; text-decoration: none; }
+        .mz-masonry-sub { font-size: 0.95rem; text-align: center; color: #cbd5e1; margin: 4px 0 0; }
+        .social-links a { width: 44px !important; height: 44px !important; display: inline-flex !important; align-items: center; justify-content: center; }
 
         .card-title-truncate {
             display: -webkit-box;
@@ -38,7 +45,7 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
             text-overflow: ellipsis;
-            min-height: 2.5em; /* Aprox. 2 líneas para consistencia */
+            min-height: 2.5em;
         }
 
         .card-text-truncate {
@@ -50,11 +57,9 @@
         }
 
         .gallery-scroll-container {
-            max-height: 800px; /* Altura máxima para la galería */
-            overflow-y: auto;   /* Scroll vertical solo cuando sea necesario */
             padding: 1em;
             border: 1px solid #e3e3e3;
-            border-radius: 5px;
+            border-radius: 10px;
         }
     </style>
 
@@ -63,37 +68,38 @@
 <body>
 
     <!-- ======= Mobile nav toggle button ======= -->
-    <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+    <button type="button" class="bi bi-list mobile-nav-toggle d-xl-none" aria-label="Abrir menú de navegación" aria-expanded="false"></button>
 
     <!-- ======= Header ======= -->
     <header id="header">
         <div class="d-flex flex-column h-100">
 
             <div class="profile">
-                <img src="{{ asset('img/profile.jpg') }}" alt="" class="img-fluid rounded-circle">
-                <h1 class="text-light"><a href="/masonry">Archivo Masónico</a></h1>
-                <h2 class="text-light" style="font-size: 1rem; text-align: center;">Héctor Mota</h2>
+                <img src="{{ asset('optimized/img/profile.webp') }}" width="120" height="120" alt="Héctor Mota Zorrilla" class="img-fluid rounded-circle">
+                <div class="mz-masonry-brand"><a href="{{ url('/masonry') }}">Archivo Masónico</a></div>
+                <p class="mz-masonry-sub">Héctor Mota</p>
                 <div class="social-links mt-3 text-center">
-                    <a href="https://x.com/motazorrilla" target="_blank" class="twitter">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
+                    <a href="https://x.com/motazorrilla" target="_blank" rel="noopener noreferrer" class="twitter" aria-label="X (Twitter)">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
                             <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.6.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/>
                         </svg>
                     </a>
-                    <a href="https://facebook.com/MotaZorrilla" target="_blank" class="facebook"><i class="bx bxl-facebook"></i></a>
-                    <a href="https://www.instagram.com/motazorrilla/" target="_blank" class="instagram"><i class="bx bxl-instagram"></i></a>
-                    <a href="https://www.linkedin.com/in/motazorrilla/" target="_blank" class="linkedin"><i class="bx bxl-linkedin"></i></a>
-                    <a href="/" target="_blank" class="website"><i class="bx bx-globe"></i></a>
+                    <a href="https://facebook.com/MotaZorrilla" target="_blank" rel="noopener noreferrer" class="facebook" aria-label="Facebook"><i class="bx bxl-facebook" aria-hidden="true"></i></a>
+                    <a href="https://www.instagram.com/motazorrilla/" target="_blank" rel="noopener noreferrer" class="instagram" aria-label="Instagram"><i class="bx bxl-instagram" aria-hidden="true"></i></a>
+                    <a href="https://www.linkedin.com/in/motazorrilla/" target="_blank" rel="noopener noreferrer" class="linkedin" aria-label="LinkedIn"><i class="bx bxl-linkedin" aria-hidden="true"></i></a>
+                    <a href="{{ url('/') }}" class="website" aria-label="Volver al portafolio principal Mota Zorrilla"><i class="bx bx-globe" aria-hidden="true"></i></a>
                 </div>
             </div>
 
-            <nav id="navbar" class="nav-menu navbar align-items-start">
+            <nav id="navbar" class="nav-menu navbar align-items-start" aria-label="Navegación Archivo Masónico">
                 <ul>
-                    <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Inicio</span></a></li>
-                    <li><a href="#repository" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Archivo</span></a></li>
-                    <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>Acerca de</span></a></li>
-                    <li><a href="#gallery" class="nav-link scrollto"><i class="bx bx-photo-album"></i> <span>Galería</span></a></li>
-                    <li><a href="#faq" class="nav-link scrollto"><i class="bx bx-question-mark"></i> <span>FAQ</span></a></li>
-                    <hr class="my-2">
+                    <li><a href="{{ url('/') }}" class="nav-link"><i class="bx bx-arrow-back" aria-hidden="true"></i> <span>Portafolio Principal</span></a></li>
+                    <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home" aria-hidden="true"></i> <span>Inicio</span></a></li>
+                    <li><a href="#repository" class="nav-link scrollto"><i class="bx bx-book-content" aria-hidden="true"></i> <span>Archivo</span></a></li>
+                    <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user" aria-hidden="true"></i> <span>Acerca de</span></a></li>
+                    <li><a href="#gallery" class="nav-link scrollto"><i class="bx bx-photo-album" aria-hidden="true"></i> <span>Galería</span></a></li>
+                    <li><a href="#faq" class="nav-link scrollto"><i class="bx bx-question-mark" aria-hidden="true"></i> <span>FAQ</span></a></li>
+                    <li role="separator" aria-hidden="true"><hr class="my-2"></li>
                     @guest
                         <li><a href="{{ route('login') }}" class="nav-link"><i class="bx bx-log-in"></i> <span>Iniciar Sesión</span></a></li>
                         <li><a href="{{ route('register') }}" class="nav-link"><i class="bx bx-user-plus"></i> <span>Registrarse</span></a></li>
@@ -448,107 +454,147 @@
 
     
 
-    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    <a href="#hero" class="back-to-top d-flex align-items-center justify-content-center" aria-label="Volver arriba"><i class="bi bi-arrow-up-short" aria-hidden="true"></i></a>
 
     <div class="whatsapp-button">
-        <a href="https://wa.me/584148873615" target="_blank">
-            <i class="bi bi-whatsapp"></i>
+        <a href="https://wa.me/584148873615" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i>
         </a>
     </div>
 
-    <!-- Vendor JS Files -->
-    <script src="{{ asset('vendor/purecounter/purecounter_vanilla.js') }}"></script>
+    <!-- Vendor JS Files (Trimmed Unused PureCounter, Swiper, Waypoints) -->
     <script src="{{ asset('vendor/aos/aos.js') }}"></script>
     <script src="{{ asset('vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('vendor/glightbox/js/glightbox.min.js') }}"></script>
     <script src="{{ asset('vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
-    <script src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     <script src="{{ asset('vendor/typed.js/typed.umd.js') }}"></script>
-    <script src="{{ asset('vendor/waypoints/noframework.waypoints.js') }}"></script>
 
     <!-- Template Main JS File -->
-    <script src="{{ asset('js/main.js') }}"></script>
+    <script src="{{ asset('js/main.js') }}?v=2026.50"></script>
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // Wait for Isotope and images to be loaded before setting up the scroll listener
+        const galleryApiBase = @json(url('/api/gallery-images'));
+        const storageBase = @json(url('/storage'));
+
+        // Mount hero Typed.js safely respecting reduced motion
+        const typedEl = document.querySelector('#hero .typed');
+        if (typedEl) {
+            const items = (typedEl.getAttribute('data-typed-items') || '').split(',').map(s => s.trim()).filter(Boolean);
+            if (items.length && typeof Typed !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+                new Typed('#hero .typed', { strings: items, loop: true, typeSpeed: 80, backSpeed: 40, backDelay: 2000 });
+            } else if (items.length) {
+                typedEl.textContent = items[0];
+            }
+        }
+
         window.addEventListener('load', () => {
             const galleryContainer = document.querySelector('#gallery-container');
             const portfolioContainer = document.querySelector('.portfolio-container');
 
             if (!galleryContainer || !portfolioContainer) return;
 
-            // Initialize Isotope
             let iso = new Isotope(portfolioContainer, {
                 itemSelector: '.portfolio-item',
-                layoutMode: 'masonry' // Changed from fitRows to masonry
+                layoutMode: 'masonry'
             });
 
-            // Initialize GLightbox
-            let lightbox = GLightbox({
-                selector: '.portfolio-lightbox'
-            });
+            let lightbox = GLightbox({ selector: '.portfolio-lightbox' });
 
-            // Setup filter clicks
             const filters = document.querySelectorAll('#portfolio-flters li');
             filters.forEach(function(filter) {
                 filter.addEventListener('click', function() {
                     filters.forEach(f => f.classList.remove('filter-active'));
                     this.classList.add('filter-active');
-                    iso.arrange({
-                        filter: this.getAttribute('data-filter')
-                    });
+                    iso.arrange({ filter: this.getAttribute('data-filter') });
                 });
             });
 
-            // Infinite Scroll Logic
+            const statusEl = document.createElement('p');
+            statusEl.setAttribute('role', 'status');
+            statusEl.setAttribute('aria-live', 'polite');
+            statusEl.className = 'text-center text-muted small mt-3 mb-0';
+            galleryContainer.appendChild(statusEl);
+
             let page = 1;
             let lastPage = {{ $galleryImages->lastPage() }};
             let loading = false;
 
-            galleryContainer.addEventListener('scroll', () => {
+            const loadNextPage = () => {
                 if (loading || page >= lastPage) return;
+                loading = true;
+                page++;
+                statusEl.textContent = 'Cargando más imágenes...';
 
-                const { scrollTop, scrollHeight, clientHeight } = galleryContainer;
+                fetch(`${galleryApiBase}?page=${page}`)
+                    .then(response => {
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (Array.isArray(data.data) && data.data.length > 0) {
+                            const items = data.data.map(image => {
+                                const rawCat = image.image_category && image.image_category.name ? String(image.image_category.name) : '';
+                                const categorySlug = rawCat.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                                const safePath = String(image.file_path || '').replace(/^\/+/, '');
+                                const imgUrl = `${storageBase}/${safePath}`;
+                                const titleText = String(image.title || 'Imagen de galería');
 
-                if (scrollTop + clientHeight >= scrollHeight - 100) { // 100px buffer
-                    loading = true;
-                    page++;
-                    fetch(`/api/gallery-images?page=${page}`)
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.data.length > 0) {
-                                let newItems = '';
-                                data.data.forEach(image => {
-                                    const categorySlug = image.image_category ? image.image_category.name.toLowerCase().replace(/ /g, '-') : '';
-                                    newItems += `
-                                        <div class="col-lg-4 col-md-6 portfolio-item filter-${categorySlug}">
-                                            <div class="portfolio-wrap">
-                                                <img src="/storage/${image.file_path}" class="img-fluid" alt="${image.title}">
-                                                <div class="portfolio-links">
-                                                    <a href="/storage/${image.file_path}" data-gallery="portfolioGallery" class="portfolio-lightbox" title="${image.title}"><i class="bx bx-plus"></i></a>
-                                                </div>
-                                            </div>
-                                        </div>`;
-                                });
+                                const col = document.createElement('div');
+                                col.className = `col-lg-4 col-md-6 portfolio-item filter-${categorySlug}`;
 
-                                const tempDiv = document.createElement('div');
-                                tempDiv.innerHTML = newItems;
-                                
-                                const items = Array.from(tempDiv.children);
-                                
-                                iso.insert(items);
-                                iso.layout();
-                                lightbox.reload();
-                            }
-                            loading = false;
-                        })
-                        .catch(error => {
-                            console.error('Error loading more images:', error);
-                            loading = false;
-                        });
+                                const wrap = document.createElement('div');
+                                wrap.className = 'portfolio-wrap';
+
+                                const img = document.createElement('img');
+                                img.src = imgUrl;
+                                img.className = 'img-fluid';
+                                img.loading = 'lazy';
+                                img.alt = titleText;
+
+                                const links = document.createElement('div');
+                                links.className = 'portfolio-links';
+
+                                const anchor = document.createElement('a');
+                                anchor.href = imgUrl;
+                                anchor.setAttribute('data-gallery', 'portfolioGallery');
+                                anchor.className = 'portfolio-lightbox';
+                                anchor.title = titleText;
+                                anchor.setAttribute('aria-label', titleText);
+
+                                const icon = document.createElement('i');
+                                icon.className = 'bx bx-plus';
+                                icon.setAttribute('aria-hidden', 'true');
+
+                                anchor.appendChild(icon);
+                                links.appendChild(anchor);
+                                wrap.appendChild(img);
+                                wrap.appendChild(links);
+                                col.appendChild(wrap);
+                                return col;
+                            });
+
+                            iso.insert(items);
+                            iso.layout();
+                            lightbox.reload();
+                        }
+                        statusEl.textContent = '';
+                        loading = false;
+                    })
+                    .catch(() => {
+                        page--;
+                        statusEl.textContent = 'No se pudieron cargar más imágenes en este momento.';
+                        loading = false;
+                    });
+            };
+
+            window.addEventListener('scroll', () => {
+                if (loading || page >= lastPage) return;
+                const rect = galleryContainer.getBoundingClientRect();
+                if (rect.bottom <= window.innerHeight + 220) {
+                    loadNextPage();
                 }
-            });
+            }, { passive: true });
         });
     });
     </script>

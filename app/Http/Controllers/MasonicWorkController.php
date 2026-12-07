@@ -54,7 +54,14 @@ class MasonicWorkController extends Controller
      */
     public function show(MasonicWork $work)
     {
-        // Gate::authorize('view', $work);
+        $user = Auth::user();
+        $allowed = $work->is_public
+            || ($user && $user->role === 'administrador')
+            || ($user && $user->degree_id && $work->required_degree <= $user->degree_id);
+
+        if (!$allowed) {
+            abort(403, 'No tienes permisos para acceder a este documento.');
+        }
 
         if (!Storage::disk('local')->exists($work->file_path)) {
             abort(404, 'Archivo no encontrado.');

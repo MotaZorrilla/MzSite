@@ -823,7 +823,7 @@
                     <button onclick="window.open(window.location.href + '?print-pdf', '_blank');" class="download-button">
                         Descargar Presentación (PDF) <span><i class='bx bxs-file-pdf'></i></span>
                     </button>
-                    <p class="website-link">También puedes descargar el PDF desde mi <a href="https://motazorrilla.com/#financial-analysis" target="_blank">sitio web</a>.</p>
+                    <p class="website-link">También puedes volver al <a href="{{ url('/') }}" rel="noopener noreferrer">portafolio principal</a>.</p>
                 </section>
             </section>
         </div>
@@ -887,7 +887,7 @@
             }
 
             function renderTabla() {
-                tableBody.innerHTML = '';
+                tableBody.replaceChildren();
                 let total = 0;
                 const labels = [];
                 const data = [];

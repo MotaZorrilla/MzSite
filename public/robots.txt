@@ -1,2 +1,6 @@
 User-agent: *
-Disallow:
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+
+Sitemap: https://lab.motazorrilla.com/mzsite/sitemap.xml

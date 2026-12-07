@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', function () {
     
     function redrawBoard() {
         const gameBoard = document.getElementById("game_board");
-        gameBoard.innerHTML = "";
+        gameBoard.replaceChildren();
         for (let row = 0; row < BOARD_HEIGHT; row++) {
             for (let col = 0; col < BOARD_WIDTH; col++) {
                 if (board[row][col]) {

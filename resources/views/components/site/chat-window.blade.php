@@ -1,43 +1,68 @@
-<!-- Chat Window -->
-<div x-show="showChat" 
-     x-transition:enter="transition ease-out duration-300"
-     x-transition:enter-start="opacity-0 transform translate-y-4"
-     x-transition:enter-end="opacity-100 transform translate-y-0"
-     x-transition:leave="transition ease-in duration-300"
-     x-transition:leave-start="opacity-100 transform translate-y-0"
-     x-transition:leave-end="opacity-0 transform translate-y-4"
-     class="chat-window" 
-     style="position: fixed; bottom: 80px; right: 20px; width: 350px; max-width: 90%; height: 500px; background-color: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); z-index: 1000; display: flex; flex-direction: column; overflow: hidden;">
+<!-- Accessible Chat Window -->
+<div id="mzChatDrawer"
+     x-show="showChat"
+     x-cloak
+     x-transition.opacity.duration.200ms
+     @keydown.escape.window="if (showChat && !window.__mzModalOpen) closeChat()"
+     @keydown.tab="trapChatFocus($event)"
+     class="mz-chat-drawer"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="mzChatTitle">
 
     <!-- Header -->
-    <div class="chat-header" style="padding: 15px; background-color: #007bff; color: white; display: flex; justify-content: space-between; align-items: center;">
-        <h5 style="margin: 0;">AI Assistant</h5>
-        <button @click="showChat = false" style="background: none; border: none; color: white; font-size: 20px; cursor: pointer;">&times;</button>
+    <div class="mz-chat-header">
+        <div class="mz-chat-brand">
+            <img src="{{ asset('img/portfolio/Livechatbot.gif') }}" alt="" width="28" height="28" class="mz-chat-avatar" aria-hidden="true">
+            <h3 id="mzChatTitle" data-i18n="chat.title">Asistente MZ IA</h3>
+        </div>
+        <button type="button" @click="closeChat()" class="mz-chat-close" aria-label="Cerrar chat" data-i18n-aria="a11y.close_chat">&times;</button>
     </div>
 
     <!-- Message Area -->
-    <div class="chat-messages" x-ref="messageContainer" style="flex-grow: 1; padding: 15px; overflow-y: auto; background-color: #f9f9f9;">
-        <!-- Messages will be appended here by Alpine.js -->
+    <div class="chat-messages mz-chat-messages" x-ref="messageContainer" role="log" aria-live="polite" aria-relevant="additions text">
         <template x-for="message in messages" :key="message.id">
-            <div :class="message.from === 'user' ? 'user-message' : 'ai-message'" style="margin-bottom: 10px; display: flex; flex-direction: column;">
-                <div class="message-content" 
-                     :style="message.from === 'user' ? 'align-self: flex-end; background-color: #007bff; color: white; border-radius: 10px 10px 0 10px;' : 'align-self: flex-start; background-color: #e9e9eb; color: #333; border-radius: 10px 10px 10px 0;'"
-                     style="padding: 8px 12px; max-width: 80%;">
-                    <p x-text="message.text" style="margin: 0;"></p>
+            <div class="mz-chat-row" :class="message.from === 'user' ? 'is-user' : 'is-ai'">
+                <div class="mz-chat-bubble">
+                    <p x-text="message.text"></p>
                 </div>
             </div>
         </template>
-        <div x-show="loading" class="ai-message" style="margin-bottom: 10px; display: flex; flex-direction: column;">
-             <div class="message-content" style="align-self: flex-start; background-color: #e9e9eb; color: #333; border-radius: 10px 10px 10px 0; padding: 8px 12px; max-width: 80%;">
-                <p style="margin: 0;"><i>Typing...</i></p>
+        <div x-show="loading" class="mz-chat-row is-ai">
+            <div class="mz-chat-bubble is-typing">
+                <em data-i18n="chat.typing">Escribiendo...</em>
             </div>
         </div>
     </div>
 
-    <!-- Input Area -->
-    <div class="chat-input" style="padding: 10px; border-top: 1px solid #ddd;">
-        <form @submit.prevent="sendMessage">
-            <input x-model="newMessage" x-ref="chatInput" type="text" placeholder="Ask me about Héctor..." style="width: 100%; border: 1px solid #ccc; border-radius: 20px; padding: 8px 15px; font-size: 14px;">
+    <!-- Quick Suggested Prompts -->
+    <div class="mz-chat-prompts" x-show="messages.length <= 2 && !loading">
+        <template x-for="prompt in quickPrompts" :key="prompt">
+            <button type="button"
+                    class="mz-chat-chip"
+                    @click="askPrompt(prompt)"
+                    x-text="prompt"></button>
+        </template>
+    </div>
+
+    <!-- Input Area + Privacy Notice -->
+    <div class="mz-chat-footer">
+        <form @submit.prevent="sendMessage" class="mz-chat-form">
+            <label for="mzChatInput" class="visually-hidden" data-i18n="chat.input_label">Escribe tu pregunta para el asistente</label>
+            <input id="mzChatInput"
+                   name="message"
+                   autocomplete="off"
+                   x-model="newMessage"
+                   x-ref="chatInput"
+                   type="text"
+                   maxlength="255"
+                   placeholder="Pregunta sobre Héctor, Lab, BIM..."
+                   data-i18n-placeholder="chat.placeholder"
+                   class="mz-chat-input">
+            <button type="submit" :disabled="loading" class="mz-chat-send" aria-label="Enviar mensaje" data-i18n-aria="a11y.send_chat">
+                <i class="bi bi-send-fill" aria-hidden="true"></i>
+            </button>
         </form>
+        <p class="mz-chat-notice" data-i18n="chat.notice">Impulsado por MZ IA (Gemini) · No compartas datos sensibles.</p>
     </div>
 </div>
