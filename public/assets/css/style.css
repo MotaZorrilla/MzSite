@@ -11,16 +11,16 @@
 --------------------------------------------------------------*/
 body {
   font-family: "Open Sans", sans-serif;
-  color: #272829;
+  color: #2A241E;
 }
 
 a {
-  color: #149ddd;
+  color: #E8692C;
   text-decoration: none;
 }
 
 a:hover {
-  color: #37b3ed;
+  color: #F28B54;
   text-decoration: none;
 }
 
@@ -43,7 +43,7 @@ h6 {
   right: 15px;
   bottom: 15px;
   z-index: 996;
-  background: #149ddd;
+  background: #E8692C;
   width: 40px;
   height: 40px;
   border-radius: 50px;
@@ -57,7 +57,7 @@ h6 {
 }
 
 .back-to-top:hover {
-  background: #2eafec;
+  background: #F28B54;
   color: #fff;
 }
 
@@ -79,7 +79,7 @@ h6 {
   z-index: 9997;
   transition: all 0.5s;
   padding: 0 15px;
-  background: #040b14;
+  background: #110E0C;
   overflow-y: auto;
 }
 
@@ -87,7 +87,7 @@ h6 {
   margin: 15px auto;
   display: block;
   width: 120px;
-  border: 8px solid #2c2f3f;
+  border: 8px solid #362D26;
 }
 
 #header .profile h1 {
@@ -109,7 +109,7 @@ h6 {
 #header .profile .social-links a {
   font-size: 18px;
   display: inline-block;
-  background: #212431;
+  background: #261F1B;
   color: #fff;
   line-height: 1;
   padding: 8px 0;
@@ -122,7 +122,7 @@ h6 {
 }
 
 #header .profile .social-links a:hover {
-  background: #149ddd;
+  background: #E8692C;
   color: #fff;
   text-decoration: none;
 }
@@ -182,7 +182,7 @@ h6 {
 .nav-menu a:focus {
   display: flex;
   align-items: center;
-  color: #a8a9b4;
+  color: #B8AA93;
   padding: 12px 15px;
   margin-bottom: 8px;
   transition: 0.3s;
@@ -193,7 +193,7 @@ h6 {
 .nav-menu a:focus i {
   font-size: 24px;
   padding-right: 8px;
-  color: #6f7180;
+  color: #7D705F;
 }
 
 .nav-menu a:hover,
@@ -208,7 +208,7 @@ h6 {
 .nav-menu .active i,
 .nav-menu .active:focus i,
 .nav-menu li:hover>a i {
-  color: #149ddd;
+  color: #E8692C;
 }
 
 /* Mobile Navigation */
@@ -220,7 +220,7 @@ h6 {
   border: 0;
   font-size: 24px;
   transition: all 0.4s;
-  background-color: #149ddd;
+  background-color: #E8692C;
   color: #fff;
   width: 40px;
   height: 40px;
@@ -252,7 +252,7 @@ h6 {
 
 #hero:before {
   content: "";
-  background: rgba(5, 13, 24, 0.75);
+  background: rgba(20, 16, 13, 0.75);
   position: absolute;
   bottom: 0;
   top: 0;
@@ -286,7 +286,7 @@ h6 {
   color: #fff;
   padding-bottom: 4px;
   letter-spacing: 1px;
-  border-bottom: 3px solid #149ddd;
+  border-bottom: 3px solid #E8692C;
 }
 
 @media (min-width: 1024px) {
@@ -317,7 +317,7 @@ section {
 }
 
 .section-bg {
-  background: #f5f8fd;
+  background: #ECE2CF;
 }
 
 .section-title {
@@ -330,7 +330,7 @@ section {
   margin-bottom: 20px;
   padding-bottom: 20px;
   position: relative;
-  color: #173b6c;
+  color: #1E1915;
 }
 
 .section-title h2::after {
@@ -339,7 +339,7 @@ section {
   display: block;
   width: 50px;
   height: 3px;
-  background: #149ddd;
+  background: #E8692C;
   bottom: 0;
   left: 0;
 }
@@ -354,7 +354,7 @@ section {
 .about .content h3 {
   font-weight: 700;
   font-size: 26px;
-  color: #173b6c;
+  color: #1E1915;
 }
 
 .about .content ul {
@@ -375,7 +375,7 @@ section {
 .about .content ul i {
   font-size: 16px;
   margin-right: 5px;
-  color: #149ddd;
+  color: #E8692C;
   line-height: 0;
 }
 
@@ -398,7 +398,7 @@ section {
 .facts .count-box i {
   display: block;
   font-size: 44px;
-  color: #149ddd;
+  color: #E8692C;
   float: left;
   line-height: 0;
 }
@@ -408,7 +408,7 @@ section {
   line-height: 40px;
   display: block;
   font-weight: 700;
-  color: #050d18;
+  color: #14100D;
   margin-left: 60px;
 }
 
@@ -417,21 +417,21 @@ section {
   margin: 0 0 0 60px;
   font-family: "Raleway", sans-serif;
   font-size: 14px;
-  color: #122f57;
+  color: #261E19;
 }
 
 .facts .count-box a {
   font-weight: 600;
   display: block;
   margin-top: 20px;
-  color: #122f57;
+  color: #261E19;
   font-size: 15px;
   font-family: "Poppins", sans-serif;
   transition: ease-in-out 0.3s;
 }
 
 .facts .count-box a:hover {
-  color: #1f5297;
+  color: #A63C0E;
 }
 
 /*--------------------------------------------------------------
@@ -451,7 +451,7 @@ section {
   display: block;
   font-weight: 600;
   font-family: "Poppins", sans-serif;
-  color: #050d18;
+  color: #14100D;
 }
 
 .skills .progress .skill .val {
@@ -460,7 +460,7 @@ section {
 }
 
 .skills .progress-bar-wrap {
-  background: #dce8f8;
+  background: #E6DAC3;
   height: 10px;
 }
 
@@ -468,7 +468,7 @@ section {
   width: 1px;
   height: 10px;
   transition: 0.9s;
-  background-color: #149ddd;
+  background-color: #E8692C;
 }
 
 /*--------------------------------------------------------------
@@ -479,13 +479,13 @@ section {
   font-weight: 700;
   margin-top: 20px;
   margin-bottom: 20px;
-  color: #050d18;
+  color: #14100D;
 }
 
 .resume .resume-item {
   padding: 0 0 20px 20px;
   margin-top: -2px;
-  border-left: 2px solid #1f5297;
+  border-left: 2px solid #A63C0E;
   position: relative;
 }
 
@@ -495,13 +495,13 @@ section {
   font-weight: 600;
   text-transform: uppercase;
   font-family: "Poppins", sans-serif;
-  color: #050d18;
+  color: #14100D;
   margin-bottom: 10px;
 }
 
 .resume .resume-item h5 {
   font-size: 16px;
-  background: #e4edf9;
+  background: #E6DAC3;
   padding: 5px 15px;
   display: inline-block;
   font-weight: 600;
@@ -529,7 +529,7 @@ section {
   left: -9px;
   top: 0;
   background: #fff;
-  border: 2px solid #1f5297;
+  border: 2px solid #A63C0E;
 }
 
 /*--------------------------------------------------------------
@@ -557,14 +557,14 @@ section {
   font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
-  color: #272829;
+  color: #2A241E;
   margin-bottom: 5px;
   transition: all 0.3s ease-in-out;
 }
 
 .portfolio #portfolio-flters li:hover,
 .portfolio #portfolio-flters li.filter-active {
-  color: #149ddd;
+  color: #E8692C;
 }
 
 .portfolio #portfolio-flters li:last-child {
@@ -607,17 +607,17 @@ section {
   color: #fff;
   font-size: 28px;
   text-align: center;
-  background: rgba(20, 157, 221, 0.75);
+  background: rgba(232, 105, 44, 0.75);
   transition: 0.3s;
   width: 50%;
 }
 
 .portfolio .portfolio-wrap .portfolio-links a:hover {
-  background: rgba(20, 157, 221, 0.95);
+  background: rgba(232, 105, 44, 0.95);
 }
 
 .portfolio .portfolio-wrap .portfolio-links a+a {
-  border-left: 1px solid #37b3ed;
+  border-left: 1px solid #F28B54;
 }
 
 .portfolio .portfolio-wrap:hover::before {
@@ -654,16 +654,16 @@ section {
   height: 12px;
   background-color: #fff;
   opacity: 1;
-  border: 1px solid #149ddd;
+  border: 1px solid #E8692C;
 }
 
 .portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: #149ddd;
+  background-color: #E8692C;
 }
 
 .portfolio-details .portfolio-info {
   padding: 30px;
-  box-shadow: 0px 0 30px rgba(5, 13, 24, 0.08);
+  box-shadow: 0px 0 30px rgba(20, 16, 13, 0.08);
 }
 
 .portfolio-details .portfolio-info h3 {
@@ -712,10 +712,10 @@ section {
   justify-content: center;
   width: 54px;
   height: 54px;
-  background: #149ddd;
+  background: #E8692C;
   border-radius: 50%;
   transition: 0.5s;
-  border: 1px solid #149ddd;
+  border: 1px solid #E8692C;
 }
 
 .services .icon i {
@@ -729,7 +729,7 @@ section {
 }
 
 .services .icon-box:hover .icon i {
-  color: #149ddd;
+  color: #E8692C;
 }
 
 .services .title {
@@ -744,7 +744,7 @@ section {
 }
 
 .services .title a:hover {
-  color: #149ddd;
+  color: #E8692C;
 }
 
 .services .description {
@@ -788,7 +788,7 @@ section {
 
 .testimonials .testimonial-item .quote-icon-left,
 .testimonials .testimonial-item .quote-icon-right {
-  color: #c3e8fa;
+  color: #F5D6C0;
   font-size: 26px;
 }
 
@@ -838,11 +838,11 @@ section {
   height: 12px;
   background-color: #fff;
   opacity: 1;
-  border: 1px solid #149ddd;
+  border: 1px solid #E8692C;
 }
 
 .testimonials .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: #149ddd;
+  background-color: #E8692C;
 }
 
 /*--------------------------------------------------------------
@@ -861,11 +861,11 @@ section {
 
 .contact .info i {
   font-size: 20px;
-  color: #149ddd;
+  color: #E8692C;
   float: left;
   width: 44px;
   height: 44px;
-  background: #dff3fc;
+  background: #F5E7D3;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -878,14 +878,14 @@ section {
   font-size: 22px;
   font-weight: 600;
   margin-bottom: 5px;
-  color: #050d18;
+  color: #14100D;
 }
 
 .contact .info p {
   padding: 0 0 10px 60px;
   margin-bottom: 20px;
   font-size: 14px;
-  color: #173b6c;
+  color: #1E1915;
 }
 
 .contact .info .email p {
@@ -912,14 +912,14 @@ section {
 }
 
 .contact .info .social-links a:hover {
-  background: #149ddd;
+  background: #E8692C;
   color: #fff;
 }
 
 .contact .info .email:hover i,
 .contact .info .address:hover i,
 .contact .info .phone:hover i {
-  background: #149ddd;
+  background: #E8692C;
   color: #fff;
 }
 
@@ -1007,7 +1007,7 @@ section {
 }
 
 .contact .php-email-form button[type=submit] {
-  background: #149ddd;
+  background: #E8692C;
   border: 0;
   padding: 10px 24px;
   color: #fff;
@@ -1016,7 +1016,7 @@ section {
 }
 
 .contact .php-email-form button[type=submit]:hover {
-  background: #37b3ed;
+  background: #F28B54;
 }
 
 @keyframes animate-loading {
@@ -1058,7 +1058,7 @@ section {
 .breadcrumbs ol li+li::before {
   display: inline-block;
   padding-right: 10px;
-  color: #0e2442;
+  color: #1C1612;
   content: "/";
 }
 
@@ -1081,9 +1081,9 @@ section {
 --------------------------------------------------------------*/
 #footer {
   padding: 15px;
-  color: #f4f6fd;
+  color: #F0E7D5;
   font-size: 14px;
-  background: #040b14;
+  background: #110E0C;
 }
 
 #footer .copyright {

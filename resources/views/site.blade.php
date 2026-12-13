@@ -47,8 +47,8 @@
     <link href="{{ asset('vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
 
     <!-- Template Main CSS + 2026 Modern Refresh Layer v5.1 -->
-    <link href="{{ asset('css/style.min.css') }}?v=2026.54" rel="stylesheet">
-    <link href="{{ asset('css/modern-refresh.min.css') }}?v=2026.54" rel="stylesheet">
+    <link href="{{ asset('css/style.min.css') }}?v=2026.56" rel="stylesheet">
+    <link href="{{ asset('css/modern-refresh.min.css') }}?v=2026.56" rel="stylesheet">
 
     <noscript><style>[data-aos]{opacity:1!important;transform:none!important;}</style></noscript>
 </head>
@@ -109,7 +109,7 @@
     <script>window.MZ_ASSET_BASE = @json(asset(''));</script>
     <script defer src="{{ asset('js/engineering-gallery.min.js') }}?v=2026.55"></script>
     <script defer src="{{ asset('js/main.min.js') }}?v=2026.54"></script>
-    <script defer src="{{ asset('js/modern-refresh.min.js') }}?v=2026.54"></script>
+    <script defer src="{{ asset('js/modern-refresh.min.js') }}?v=2026.56"></script>
     <script defer src="{{ asset('js/mz-i18n.min.js') }}?v=2026.54"></script>
 
     <script>

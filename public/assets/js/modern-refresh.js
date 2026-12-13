@@ -153,11 +153,11 @@
       if (Math.abs(scrollVelocity) < 0.04) scrollVelocity = 0;
 
       const bright = isDarkTheme || inHero;
-      const dotRgb = bright ? '125, 211, 252' : '3, 105, 161';
-      const lineBase = bright ? '56, 189, 248' : '3, 105, 161';
+      const dotRgb = bright ? '230, 218, 195' : '166, 60, 14';
+      const lineBase = bright ? '232, 105, 44' : '158, 135, 105';
       const lineAlpha = inHero ? 0.24 : (isDarkTheme ? 0.16 : 0.10);
       const dotBaseAlpha = inHero ? 0.36 : (isDarkTheme ? 0.25 : 0.17);
-      const mouseBase = bright ? '0, 240, 188' : '14, 165, 233';
+      const mouseBase = bright ? '217, 160, 91' : '232, 105, 44';
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
