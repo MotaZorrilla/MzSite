@@ -56,7 +56,7 @@
                             </div>
                             <div class="mz-metric-pill">
                                 <strong>UGMA</strong>
-                                <span data-i18n="about.m4">Docente Postgrado openBIM</span>
+                                <span data-i18n="about.m4">Facilitador · Diplomado Gerencia de Obras (Mód. Tecnología)</span>
                             </div>
                         </div>
                     </div>
