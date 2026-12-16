@@ -38,7 +38,7 @@
     <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Essential Vendor CSS -->
     <link href="{{ asset('vendor/aos/aos.css') }}" rel="stylesheet">
@@ -46,9 +46,9 @@
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
 
-    <!-- Template Main CSS + 2026 Modern Refresh Layer v5.1 -->
-    <link href="{{ asset('css/style.min.css') }}?v=2026.56" rel="stylesheet">
-    <link href="{{ asset('css/modern-refresh.min.css') }}?v=2026.56" rel="stylesheet">
+    <!-- Template Main CSS + Mota Zorrilla Ingeniería Design System v5.2 -->
+    <link href="{{ asset('css/style.min.css') }}?v=2026.57" rel="stylesheet">
+    <link href="{{ asset('css/modern-refresh.min.css') }}?v=2026.57" rel="stylesheet">
 
     <noscript><style>[data-aos]{opacity:1!important;transform:none!important;}</style></noscript>
 </head>
