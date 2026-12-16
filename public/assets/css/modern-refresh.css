@@ -1377,7 +1377,7 @@ html:not([data-theme="dark"]) .mz-lang-switch .mz-lang-btn.active {
 
 #hero {
   background-image: none !important;
-  transition: background-color 0.55s cubic-bezier(0.4, 0, 0.2, 1), padding 0.45s ease;
+  transition: background-color 0.9s cubic-bezier(0.22, 1, 0.36, 1), padding 0.6s ease;
 }
 #hero::before {
   display: none !important;
@@ -1398,8 +1398,9 @@ html:not([data-theme="dark"]) #hero {
   z-index: 1;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
-  will-change: opacity;
+  transform: scale(1.02);
+  transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 .mz-hero-bg-layer::after {
   content: "";
@@ -1456,11 +1457,11 @@ html:not([data-theme="dark"]) #hero {
   );
 }
 
-/* Cross-Fade Opacity States */
-html:not([data-theme="dark"]) .mz-hero-bg-light { opacity: 1; }
-html:not([data-theme="dark"]) .mz-hero-bg-dark  { opacity: 0; }
-[data-theme="dark"] .mz-hero-bg-light           { opacity: 0; }
-[data-theme="dark"] .mz-hero-bg-dark            { opacity: 1; }
+/* Cross-Fade Opacity + Subtle Breathing Scale */
+html:not([data-theme="dark"]) .mz-hero-bg-light { opacity: 1; transform: scale(1); }
+html:not([data-theme="dark"]) .mz-hero-bg-dark  { opacity: 0; transform: scale(1.025); }
+[data-theme="dark"] .mz-hero-bg-light           { opacity: 0; transform: scale(1.025); }
+[data-theme="dark"] .mz-hero-bg-dark            { opacity: 1; transform: scale(1); }
 
 /* Keep Hero Content & Controls Above Both Layers */
 #hero .hero-container,
@@ -1468,13 +1469,40 @@ html:not([data-theme="dark"]) .mz-hero-bg-dark  { opacity: 0; }
   z-index: 8;
 }
 
-/* Smooth Transitions for Hero Typography, Eyebrow, Buttons & Theme Controls */
+/* Smooth Animated Repositioning of Hero Text Block (Zero Snap!) */
+@media (min-width: 992px) {
+  #hero,
+  html:not([data-theme="dark"]) #hero,
+  [data-theme="dark"] #hero {
+    align-items: flex-start !important;
+  }
+  #hero .hero-container {
+    margin-right: 0 !important;
+    transition:
+      margin-left 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.88s cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: margin-left, transform;
+  }
+  html:not([data-theme="dark"]) #hero .hero-container {
+    margin-left: clamp(24px, 3.8vw, 56px) !important;
+    transform: translate3d(0, 0, 0) !important;
+    max-width: 52% !important;
+  }
+  [data-theme="dark"] #hero .hero-container {
+    margin-left: 50% !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    max-width: 800px !important;
+  }
+}
+
+/* Cohesive Silky Transitions for Hero Typography, Eyebrow, Buttons & Controls */
 #hero h1,
 #hero p.mz-hero-typed,
 #hero p.mz-hero-typed span,
 #hero p.mz-hero-typed .typed-cursor,
 #hero p.mz-hero-subtitle {
-  transition: color 0.45s ease, text-decoration-color 0.45s ease;
+  transition: color 0.72s cubic-bezier(0.22, 1, 0.36, 1), text-decoration-color 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
 #hero .mz-hero-eyebrow,
 #hero .mz-hero-eyebrow .dot,
@@ -1486,13 +1514,20 @@ html:not([data-theme="dark"]) .mz-hero-bg-dark  { opacity: 0; }
 #header,
 #footer,
 #header .profile img {
-  transition: background 0.45s ease, background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.2s ease;
+  transition:
+    background 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s ease;
 }
 
 /* Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .mz-hero-bg-layer,
   #hero,
+  #hero .hero-container,
   #hero h1,
   #hero p.mz-hero-typed,
   #hero p.mz-hero-typed span,
