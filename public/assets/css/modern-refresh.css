@@ -1372,3 +1372,136 @@ html:not([data-theme="dark"]) .mz-lang-switch .mz-lang-btn.active {
   border-color: #38bdf8 !important;
   color: #38bdf8 !important;
 }
+
+/* === Dual Hero Cross-Fade Layer v5.4 (Smooth Light <-> Dark) === */
+
+#hero {
+  background-image: none !important;
+  transition: background-color 0.55s cubic-bezier(0.4, 0, 0.2, 1), padding 0.45s ease;
+}
+#hero::before {
+  display: none !important;
+  content: none !important;
+}
+html:not([data-theme="dark"]) #hero {
+  background-color: #F4F1EA !important;
+  background-image: none !important;
+}
+[data-theme="dark"] #hero {
+  background-color: #0a101f !important;
+  background-image: none !important;
+}
+
+.mz-hero-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
+}
+.mz-hero-bg-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Light Mode Layer: #F4F1EA Blueprint Grid + Unaltered Horizontal MZ Logo */
+.mz-hero-bg-light {
+  background-color: #F4F1EA;
+  background-image: url('../optimized/img/logo-mz-transparent.webp'), url('../optimized/img/hero-bg-light.webp');
+  background-repeat: no-repeat, no-repeat;
+  background-size: clamp(290px, 41%, 520px) auto, cover;
+  background-position: right clamp(24px, 4vw, 64px) center, center center;
+}
+.mz-hero-bg-light::after {
+  background: linear-gradient(
+    90deg,
+    rgba(244, 241, 234, 0.94) 0%,
+    rgba(244, 241, 234, 0.84) 46%,
+    rgba(244, 241, 234, 0.00) 58%
+  );
+}
+@media (max-width: 991.98px) {
+  .mz-hero-bg-light {
+    background-size: min(76vw, 400px) auto, cover;
+    background-position: center 84%, center center;
+  }
+  .mz-hero-bg-light::after {
+    background: linear-gradient(
+      180deg,
+      rgba(244, 241, 234, 0.94) 0%,
+      rgba(244, 241, 234, 0.90) 64%,
+      rgba(244, 241, 234, 0.35) 100%
+    );
+  }
+}
+
+/* Dark Mode Layer: Original hero-bg.webp + Deep Blue/Teal Scrim */
+.mz-hero-bg-dark {
+  background-color: #0a101f;
+  background-image: url('../optimized/img/hero-bg.webp');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center center;
+}
+.mz-hero-bg-dark::after {
+  background: linear-gradient(
+    105deg,
+    rgba(4, 11, 20, 0.95) 0%,
+    rgba(7, 19, 36, 0.89) 55%,
+    rgba(10, 28, 52, 0.78) 100%
+  );
+}
+
+/* Cross-Fade Opacity States */
+html:not([data-theme="dark"]) .mz-hero-bg-light { opacity: 1; }
+html:not([data-theme="dark"]) .mz-hero-bg-dark  { opacity: 0; }
+[data-theme="dark"] .mz-hero-bg-light           { opacity: 0; }
+[data-theme="dark"] .mz-hero-bg-dark            { opacity: 1; }
+
+/* Keep Hero Content & Controls Above Both Layers */
+#hero .hero-container,
+#hero .mz-hero-topbar {
+  z-index: 8;
+}
+
+/* Smooth Transitions for Hero Typography, Eyebrow, Buttons & Theme Controls */
+#hero h1,
+#hero p.mz-hero-typed,
+#hero p.mz-hero-typed span,
+#hero p.mz-hero-typed .typed-cursor,
+#hero p.mz-hero-subtitle {
+  transition: color 0.45s ease, text-decoration-color 0.45s ease;
+}
+#hero .mz-hero-eyebrow,
+#hero .mz-hero-eyebrow .dot,
+#hero .mz-btn-primary,
+#hero .mz-btn-glass,
+#hero .mz-mobile-theme-btn,
+#hero .mz-lang-switch,
+#hero .mz-lang-btn,
+#header,
+#footer,
+#header .profile img {
+  transition: background 0.45s ease, background-color 0.45s ease, color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease, transform 0.2s ease;
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .mz-hero-bg-layer,
+  #hero,
+  #hero h1,
+  #hero p.mz-hero-typed,
+  #hero p.mz-hero-typed span,
+  #hero p.mz-hero-subtitle,
+  #hero .mz-hero-eyebrow,
+  #hero .mz-btn-primary,
+  #hero .mz-btn-glass,
+  #hero .mz-mobile-theme-btn,
+  #hero .mz-lang-switch {
+    transition: none !important;
+  }
+}

@@ -1,4 +1,8 @@
     <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
+        <!-- Dual Cross-Fade Hero Background Layers (Smooth Light <-> Dark Transition) -->
+        <div class="mz-hero-bg-layer mz-hero-bg-light" aria-hidden="true"></div>
+        <div class="mz-hero-bg-layer mz-hero-bg-dark" aria-hidden="true"></div>
+
         <!-- Non-Sticky Hero Utility Bar (Theme Toggle on Desktop & Mobile + ES/EN Switcher) -->
         <div class="mz-hero-topbar">
             <button type="button" class="mz-mobile-theme-btn" onclick="mzToggleTheme()" aria-label="Cambiar tema" data-i18n-aria="a11y.theme_toggle">
