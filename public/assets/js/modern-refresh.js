@@ -17,6 +17,22 @@
   let isDarkTheme = root.getAttribute('data-theme') === 'dark';
   syncColorSchemeMeta(isDarkTheme);
 
+  // Ensure dual cross-fade hero layers exist even if a host serves a stale Blade component cache
+  const ensureHeroLayers = () => {
+    const heroEl = document.getElementById('hero');
+    if (heroEl && !heroEl.querySelector('.mz-hero-bg-layer')) {
+      const lightLayer = document.createElement('div');
+      lightLayer.className = 'mz-hero-bg-layer mz-hero-bg-light';
+      lightLayer.setAttribute('aria-hidden', 'true');
+      const darkLayer = document.createElement('div');
+      darkLayer.className = 'mz-hero-bg-layer mz-hero-bg-dark';
+      darkLayer.setAttribute('aria-hidden', 'true');
+      heroEl.insertBefore(darkLayer, heroEl.firstChild);
+      heroEl.insertBefore(lightLayer, heroEl.firstChild);
+    }
+  };
+  ensureHeroLayers();
+
   window.mzUpdateThemeLabel = function () {
     isDarkTheme = root.getAttribute('data-theme') === 'dark';
     const lang = safeGet('mz_lang', 'es');

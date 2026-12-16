@@ -80,8 +80,8 @@ jobs:
           set net:max-retries 5
           set net:timeout 20
           set xfer:clobber true
-          put resources/views/site.blade.php -o /public_html/resources/views/site.blade.php
-          put resources/views/components/site/hero.blade.php -o /public_html/resources/views/components/site/hero.blade.php
+          put -O /public_html/resources/views resources/views/site.blade.php
+          put -O /public_html/resources/views/components/site resources/views/components/site/hero.blade.php
           mrm /public_html/storage/framework/views/*.php
           bye
           EOF
