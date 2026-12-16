@@ -26,9 +26,11 @@
     const iconClass = isDarkTheme ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
 
     const label = document.getElementById('mzThemeLabel');
+    const topLabel = document.getElementById('mzTopThemeLabel');
     const icon = document.getElementById('mzThemeIcon');
     const mobIcon = document.getElementById('mzMobileThemeIcon');
     if (label) label.textContent = labelText;
+    if (topLabel) topLabel.textContent = labelText;
     if (icon) icon.className = iconClass;
     if (mobIcon) mobIcon.className = iconClass;
     syncColorSchemeMeta(isDarkTheme);
@@ -152,12 +154,12 @@
       scrollVelocity *= 0.86;
       if (Math.abs(scrollVelocity) < 0.04) scrollVelocity = 0;
 
-      const bright = isDarkTheme || inHero;
-      const dotRgb = bright ? '230, 218, 195' : '166, 60, 14';
-      const lineBase = bright ? '232, 105, 44' : '158, 135, 105';
-      const lineAlpha = inHero ? 0.24 : (isDarkTheme ? 0.16 : 0.10);
-      const dotBaseAlpha = inHero ? 0.36 : (isDarkTheme ? 0.25 : 0.17);
-      const mouseBase = bright ? '217, 160, 91' : '232, 105, 44';
+      // Dual Palette Particles: Dark = Original Blue/Cyan/Mint; Light = Copper/Bronze/Charcoal
+      const dotRgb = isDarkTheme ? '125, 211, 252' : '166, 60, 14';
+      const lineBase = isDarkTheme ? '56, 189, 248' : '111, 90, 60';
+      const lineAlpha = isDarkTheme ? (inHero ? 0.24 : 0.16) : (inHero ? 0.12 : 0.09);
+      const dotBaseAlpha = isDarkTheme ? (inHero ? 0.36 : 0.25) : (inHero ? 0.20 : 0.15);
+      const mouseBase = isDarkTheme ? '0, 240, 188' : '232, 105, 44';
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];

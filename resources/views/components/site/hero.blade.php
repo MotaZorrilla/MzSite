@@ -1,8 +1,9 @@
     <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
-        <!-- Non-Sticky Hero Utility Bar (Theme on Mobile/Tablet + ES/EN Switcher) -->
+        <!-- Non-Sticky Hero Utility Bar (Theme Toggle on Desktop & Mobile + ES/EN Switcher) -->
         <div class="mz-hero-topbar">
-            <button type="button" class="mz-mobile-theme-btn d-xl-none" onclick="mzToggleTheme()" aria-label="Cambiar tema" data-i18n-aria="a11y.theme_toggle">
+            <button type="button" class="mz-mobile-theme-btn" onclick="mzToggleTheme()" aria-label="Cambiar tema" data-i18n-aria="a11y.theme_toggle">
                 <i id="mzMobileThemeIcon" class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                <span id="mzTopThemeLabel" class="mz-top-theme-label">Modo Oscuro</span>
             </button>
             <div class="mz-lang-switch" role="group" aria-label="Selector de idioma" data-i18n-aria="a11y.lang_switch">
                 <button type="button" class="mz-lang-btn active" data-lang="es" aria-pressed="true" onclick="mzSetLang('es')">ES</button>

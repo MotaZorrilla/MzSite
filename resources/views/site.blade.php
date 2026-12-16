@@ -31,9 +31,10 @@
     <meta name="twitter:image" content="{{ asset('img/og-motazorrilla.jpg') }}?v=2026.5">
     <meta name="twitter:image:alt" content="Ing. Héctor Mota Zorrilla — Arquitectura de Sistemas IA, openBIM y Full-Stack">
 
-    <!-- Favicons -->
-    <link href="{{ asset('optimized/img/profile.webp') }}" rel="icon" type="image/webp">
-    <link href="{{ asset('img/profile-img.jpeg') }}" rel="apple-touch-icon">
+    <!-- Favicons (Official MZ Cube Icon) -->
+    <link href="{{ asset('optimized/img/favicon-mz.webp') }}?v=2026.58" rel="icon" type="image/webp">
+    <link href="{{ asset('img/favicon-mz.png') }}?v=2026.58" rel="alternate icon" type="image/png">
+    <link href="{{ asset('img/apple-touch-icon-mz.png') }}?v=2026.58" rel="apple-touch-icon">
 
     <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,9 +47,9 @@
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
 
-    <!-- Template Main CSS + Mota Zorrilla Ingeniería Design System v5.2 -->
-    <link href="{{ asset('css/style.min.css') }}?v=2026.57" rel="stylesheet">
-    <link href="{{ asset('css/modern-refresh.min.css') }}?v=2026.57" rel="stylesheet">
+    <!-- Template Main CSS + Mota Zorrilla Ingeniería Dual Theme v5.3 -->
+    <link href="{{ asset('css/style.min.css') }}?v=2026.58" rel="stylesheet">
+    <link href="{{ asset('css/modern-refresh.min.css') }}?v=2026.58" rel="stylesheet">
 
     <noscript><style>[data-aos]{opacity:1!important;transform:none!important;}</style></noscript>
 </head>
@@ -109,7 +110,7 @@
     <script>window.MZ_ASSET_BASE = @json(asset(''));</script>
     <script defer src="{{ asset('js/engineering-gallery.min.js') }}?v=2026.55"></script>
     <script defer src="{{ asset('js/main.min.js') }}?v=2026.54"></script>
-    <script defer src="{{ asset('js/modern-refresh.min.js') }}?v=2026.56"></script>
+    <script defer src="{{ asset('js/modern-refresh.min.js') }}?v=2026.58"></script>
     <script defer src="{{ asset('js/mz-i18n.min.js') }}?v=2026.54"></script>
 
     <script>
