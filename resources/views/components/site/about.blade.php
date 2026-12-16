@@ -55,8 +55,8 @@
                                 <span data-i18n="about.m3">Años CTO @ NeoBranding</span>
                             </div>
                             <div class="mz-metric-pill">
-                                <strong>UGMA</strong>
-                                <span data-i18n="about.m4">Facilitador · Diplomado Gerencia de Obras (Mód. Tecnología)</span>
+                                <strong>20+</strong>
+                                <span data-i18n="about.m4">Charlas, ponencias y conferencias</span>
                             </div>
                         </div>
                     </div>
