@@ -67,6 +67,25 @@ jobs:
           bye
           EOF
 
+      - name: Force sync updated Blade views & clear compiled view cache
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" << 'EOF' || true
+          set ftp:ssl-allow true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate false
+          set net:max-retries 5
+          set net:timeout 20
+          set xfer:clobber true
+          put resources/views/site.blade.php -o /public_html/resources/views/site.blade.php
+          put resources/views/components/site/hero.blade.php -o /public_html/resources/views/components/site/hero.blade.php
+          mrm /public_html/storage/framework/views/*.php
+          bye
+          EOF
+
       - name: Harden cPanel .htaccess (preserve MultiPHP handlers)
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
